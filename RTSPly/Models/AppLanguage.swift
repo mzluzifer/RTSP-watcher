@@ -1,6 +1,6 @@
 //
 //  AppLanguage.swift
-//  RTSP watcher
+//  RTSPly
 //
 
 import Foundation

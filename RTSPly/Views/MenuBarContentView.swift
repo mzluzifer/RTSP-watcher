@@ -1,6 +1,6 @@
 //
 //  MenuBarContentView.swift
-//  RTSP watcher
+//  RTSPly
 //
 
 import SwiftUI
@@ -15,7 +15,7 @@ struct MenuBarContentView: View {
     @Environment(\.openWindow) private var openWindow
 
     var body: some View {
-        Button("Open RTSP Watcher") {
+        Button("Open RTSPly") {
             openMainWindow()
         }
 
@@ -48,7 +48,7 @@ struct MenuBarContentView: View {
 
         Divider()
 
-        Button("Quit RTSP Watcher") {
+        Button("Quit RTSPly") {
             NSApplication.shared.terminate(nil)
         }
         .keyboardShortcut("q")

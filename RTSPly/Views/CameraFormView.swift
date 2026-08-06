@@ -1,6 +1,6 @@
 //
 //  CameraFormView.swift
-//  RTSP watcher
+//  RTSPly
 //
 
 import SwiftUI

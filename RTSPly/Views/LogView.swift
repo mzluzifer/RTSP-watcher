@@ -1,6 +1,6 @@
 //
 //  LogView.swift
-//  RTSP watcher
+//  RTSPly
 //
 
 import SwiftUI

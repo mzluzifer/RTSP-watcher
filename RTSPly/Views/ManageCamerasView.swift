@@ -1,6 +1,6 @@
 //
 //  ManageCamerasView.swift
-//  RTSP watcher
+//  RTSPly
 //
 
 import SwiftUI

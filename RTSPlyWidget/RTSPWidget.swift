@@ -146,7 +146,7 @@ struct CameraSnapshotView: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
-                    Text("Open RTSP Watcher")
+                    Text("Open RTSPly")
                         .font(.caption2)
                         .foregroundStyle(.tertiary)
                 }

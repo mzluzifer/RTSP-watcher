@@ -1,6 +1,6 @@
 //
 //  StreamViews.swift
-//  RTSP watcher
+//  RTSPly
 //
 
 import SwiftUI

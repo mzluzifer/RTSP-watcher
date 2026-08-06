@@ -1,6 +1,6 @@
 //
 //  SplashView.swift
-//  RTSP watcher
+//  RTSPly
 //
 
 import SwiftUI
@@ -79,7 +79,7 @@ struct SplashView: View {
                             radius: isPulsing ? 34 : 18)
                     .scaleEffect(isPulsing ? 1.03 : 0.97)
 
-                Text("RTSP Watcher")
+                Text("RTSPly")
                     .font(.system(size: 32, weight: .bold, design: .rounded))
                     .foregroundStyle(.white)
 

@@ -1,6 +1,6 @@
 //
 //  CameraStore.swift
-//  RTSP watcher
+//  RTSPly
 //
 
 import Foundation

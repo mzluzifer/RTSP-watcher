@@ -1,6 +1,6 @@
 //
 //  RTSPClient.swift
-//  RTSP watcher
+//  RTSPly
 //
 
 import Foundation
@@ -147,7 +147,7 @@ nonisolated final class RTSPClient: @unchecked Sendable {
         var lines = [
             "\(method) \(urlString) RTSP/1.0",
             "CSeq: \(cseq)",
-            "User-Agent: RTSP Watcher/1.0",
+            "User-Agent: RTSPly/1.0",
         ]
         if let sessionID {
             lines.append("Session: \(sessionID)")

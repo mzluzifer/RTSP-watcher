@@ -1,6 +1,6 @@
 //
 //  ContentView.swift
-//  RTSP watcher
+//  RTSPly
 //
 
 import SwiftUI
@@ -35,7 +35,7 @@ struct ContentView: View {
                     cameraGrid
                 }
             }
-            .navigationTitle("RTSP Watcher")
+            .navigationTitle("RTSPly")
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Menu {

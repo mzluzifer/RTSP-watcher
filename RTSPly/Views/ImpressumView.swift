@@ -1,6 +1,6 @@
 //
 //  ImpressumView.swift
-//  RTSP watcher
+//  RTSPly
 //
 
 import SwiftUI
@@ -81,7 +81,7 @@ struct ImpressumView: View {
                 """)
 
                 section("Datenschutz", """
-                RTSP Watcher erhebt, speichert oder überträgt keine \
+                RTSPly erhebt, speichert oder überträgt keine \
                 personenbezogenen Daten an den Entwickler oder an Dritte. \
                 Kamera-Zugangsdaten werden ausschließlich lokal auf Ihrem \
                 Gerät gespeichert und nur für die direkte Verbindung zu Ihren \

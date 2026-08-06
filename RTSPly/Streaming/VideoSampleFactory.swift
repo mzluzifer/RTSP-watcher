@@ -1,6 +1,6 @@
 //
 //  VideoSampleFactory.swift
-//  RTSP watcher
+//  RTSPly
 //
 
 import Foundation

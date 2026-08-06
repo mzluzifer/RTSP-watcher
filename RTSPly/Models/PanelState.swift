@@ -1,6 +1,6 @@
 //
 //  PanelState.swift
-//  RTSP watcher
+//  RTSPly
 //
 
 import Observation

@@ -1,12 +1,12 @@
 //
-//  RTSP_watcherApp.swift
-//  RTSP watcher
+//  RTSPlyApp.swift
+//  RTSPly
 //
 
 import SwiftUI
 
 @main
-struct RTSP_watcherApp: App {
+struct RTSPlyApp: App {
     @State private var store = CameraStore()
     @State private var panels = PanelState()
     @State private var isShowingSplash = true
@@ -28,7 +28,7 @@ struct RTSP_watcherApp: App {
 
     var body: some Scene {
         #if os(macOS)
-        Window("RTSP Watcher", id: "main") {
+        Window("RTSPly", id: "main") {
             mainContent
         }
         .commands {
@@ -55,7 +55,7 @@ struct RTSP_watcherApp: App {
             }
         }
 
-        MenuBarExtra("RTSP Watcher", systemImage: "video.fill") {
+        MenuBarExtra("RTSPly", systemImage: "video.fill") {
             MenuBarContentView()
                 .environment(store)
                 .environment(panels)

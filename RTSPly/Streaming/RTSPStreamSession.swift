@@ -1,6 +1,6 @@
 //
 //  RTSPStreamSession.swift
-//  RTSP watcher
+//  RTSPly
 //
 
 import Foundation

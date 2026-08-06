@@ -45,7 +45,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		5C4D39BD30247B360052BE33 /* Exceptions for "RTSPWidget" folder in "RTSPWidgetExtension" target */ = {
+		5C4D39BD30247B360052BE33 /* Exceptions for "RTSPlyWidget" folder in "RTSPWidgetExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -55,17 +55,17 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		5C4D396D302467920052BE33 /* RTSP watcher */ = {
+		5C4D396D302467920052BE33 /* RTSPly */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "RTSP watcher";
+			path = RTSPly;
 			sourceTree = "<group>";
 		};
-		5C4D39AB30247B360052BE33 /* RTSPWidget */ = {
+		5C4D39AB30247B360052BE33 /* RTSPlyWidget */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				5C4D39BD30247B360052BE33 /* Exceptions for "RTSPWidget" folder in "RTSPWidgetExtension" target */,
+				5C4D39BD30247B360052BE33 /* Exceptions for "RTSPlyWidget" folder in "RTSPWidgetExtension" target */,
 			);
-			path = RTSPWidget;
+			path = RTSPlyWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -94,8 +94,8 @@
 			isa = PBXGroup;
 			children = (
 				5C4D39C430247DD10052BE33 /* RTSPWidgetExtension.entitlements */,
-				5C4D396D302467920052BE33 /* RTSP watcher */,
-				5C4D39AB30247B360052BE33 /* RTSPWidget */,
+				5C4D396D302467920052BE33 /* RTSPly */,
+				5C4D39AB30247B360052BE33 /* RTSPlyWidget */,
 				5C4D39A630247B360052BE33 /* Frameworks */,
 				5C4D396C302467920052BE33 /* Products */,
 			);
@@ -122,9 +122,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		5C4D396A302467920052BE33 /* RTSP watcher */ = {
+		5C4D396A302467920052BE33 /* RTSPly */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 5C4D3976302467930052BE33 /* Build configuration list for PBXNativeTarget "RTSP watcher" */;
+			buildConfigurationList = 5C4D3976302467930052BE33 /* Build configuration list for PBXNativeTarget "RTSPly" */;
 			buildPhases = (
 				5C4D3967302467920052BE33 /* Sources */,
 				5C4D3968302467920052BE33 /* Frameworks */,
@@ -137,12 +137,12 @@
 				5C4D39B830247B360052BE33 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				5C4D396D302467920052BE33 /* RTSP watcher */,
+				5C4D396D302467920052BE33 /* RTSPly */,
 			);
-			name = "RTSP watcher";
+			name = RTSPly;
 			packageProductDependencies = (
 			);
-			productName = "RTSP watcher";
+			productName = RTSPly;
 			productReference = 5C4D396B302467920052BE33 /* RTSPly.app */;
 			productType = "com.apple.product-type.application";
 		};
@@ -159,7 +159,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				5C4D39AB30247B360052BE33 /* RTSPWidget */,
+				5C4D39AB30247B360052BE33 /* RTSPlyWidget */,
 			);
 			name = RTSPWidgetExtension;
 			packageProductDependencies = (
@@ -186,7 +186,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 5C4D3966302467920052BE33 /* Build configuration list for PBXProject "RTSP watcher" */;
+			buildConfigurationList = 5C4D3966302467920052BE33 /* Build configuration list for PBXProject "RTSPly" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -200,7 +200,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				5C4D396A302467920052BE33 /* RTSP watcher */,
+				5C4D396A302467920052BE33 /* RTSPly */,
 				5C4D39A430247B360052BE33 /* RTSPWidgetExtension */,
 			);
 		};
@@ -377,7 +377,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = "RTSP watcher/RTSP watcher.entitlements";
+				CODE_SIGN_ENTITLEMENTS = RTSPly/RTSPly.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
@@ -404,7 +404,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "BBLER.RTSPly";
+				PRODUCT_BUNDLE_IDENTIFIER = BBLER.RTSPly;
 				PRODUCT_NAME = RTSPly;
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -424,7 +424,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = "RTSP watcher/RTSP watcher.entitlements";
+				CODE_SIGN_ENTITLEMENTS = RTSPly/RTSPly.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
@@ -451,7 +451,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "BBLER.RTSPly";
+				PRODUCT_BUNDLE_IDENTIFIER = BBLER.RTSPly;
 				PRODUCT_NAME = RTSPly;
 				REGISTER_APP_GROUPS = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -488,7 +488,7 @@
 				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
 				ENABLE_RESOURCE_ACCESS_USB = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = RTSPWidget/Info.plist;
+				INFOPLIST_FILE = RTSPlyWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = RTSPWidget;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -498,7 +498,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.5;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "BBLER.RTSPly.RTSPWidget";
+				PRODUCT_BUNDLE_IDENTIFIER = BBLER.RTSPly.RTSPWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SKIP_INSTALL = YES;
@@ -532,7 +532,7 @@
 				ENABLE_RESOURCE_ACCESS_PRINTING = NO;
 				ENABLE_RESOURCE_ACCESS_USB = NO;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = RTSPWidget/Info.plist;
+				INFOPLIST_FILE = RTSPlyWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = RTSPWidget;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -542,7 +542,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.5;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "BBLER.RTSPly.RTSPWidget";
+				PRODUCT_BUNDLE_IDENTIFIER = BBLER.RTSPly.RTSPWidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SKIP_INSTALL = YES;
@@ -557,7 +557,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		5C4D3966302467920052BE33 /* Build configuration list for PBXProject "RTSP watcher" */ = {
+		5C4D3966302467920052BE33 /* Build configuration list for PBXProject "RTSPly" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5C4D3974302467930052BE33 /* Debug */,
@@ -566,7 +566,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		5C4D3976302467930052BE33 /* Build configuration list for PBXNativeTarget "RTSP watcher" */ = {
+		5C4D3976302467930052BE33 /* Build configuration list for PBXNativeTarget "RTSPly" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				5C4D3977302467930052BE33 /* Debug */,
