@@ -72,10 +72,16 @@ struct ContentView: View {
             }
         }
         .sheet(isPresented: $panels.isAddingCamera) {
-            CameraFormView(title: "Add Camera") { store.add($0) }
+            CameraFormView(title: "Add Camera") { camera in
+                store.add(camera)
+                syncSessions()
+            }
         }
         .sheet(item: $editingCamera) { camera in
-            CameraFormView(title: "Edit Camera", camera: camera) { store.update($0) }
+            CameraFormView(title: "Edit Camera", camera: camera) { updated in
+                store.update(updated)
+                syncSessions()
+            }
         }
         .sheet(isPresented: $panels.isManagingCameras) {
             ManageCamerasView()
