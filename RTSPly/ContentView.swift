@@ -26,50 +26,23 @@ struct ContentView: View {
 
     private var mainBody: some View {
         @Bindable var panels = panels
-        @Bindable var store = store
         return NavigationStack {
-            Group {
-                if store.cameras.isEmpty {
-                    emptyState
-                } else {
-                    cameraGrid
-                }
-            }
-            .navigationTitle("RTSPly")
-            .toolbar {
-                ToolbarItem(placement: .primaryAction) {
-                    Menu {
-                        Button("Add Camera…", systemImage: "plus") {
-                            panels.isAddingCamera = true
-                        }
-                        Button("Manage Cameras…", systemImage: "slider.horizontal.3") {
-                            panels.isManagingCameras = true
-                        }
-                        Divider()
-                        Toggle(isOn: $store.isSyncEnabled) {
-                            Label("iCloud Sync", systemImage: "arrow.triangle.2.circlepath.icloud")
-                        }
-                        Picker(selection: $appLanguageRaw) {
-                            ForEach(AppLanguage.allCases) { language in
-                                Text(language.label).tag(language.rawValue)
-                            }
+            content
+            #if !os(tvOS)
+                .navigationTitle("RTSPly")
+                .toolbar {
+                    ToolbarItem(placement: .primaryAction) {
+                        Menu {
+                            primaryMenuItems
+                            Divider()
+                            secondaryMenuItems
                         } label: {
-                            Label("Language", systemImage: "globe")
+                            Label("More", systemImage: "ellipsis.circle")
                         }
-                        .pickerStyle(.menu)
-                        Divider()
-                        Button("Logs", systemImage: "doc.text.magnifyingglass") {
-                            panels.isShowingLogs = true
-                        }
-                        Button("Impressum", systemImage: "info.circle") {
-                            panels.isShowingImpressum = true
-                        }
-                    } label: {
-                        Label("More", systemImage: "ellipsis.circle")
+                        .help("Add or manage cameras")
                     }
-                    .help("Add or manage cameras")
                 }
-            }
+            #endif
         }
         .sheet(isPresented: $panels.isAddingCamera) {
             CameraFormView(title: "Add Camera") { camera in
@@ -99,6 +72,90 @@ struct ContentView: View {
         }
         .onChange(of: store.cameras) { syncSessions() }
         .onChange(of: store.cameraToPresent) { presentPendingCameraIfNeeded() }
+    }
+
+    // MARK: - Layout
+
+    /// The camera grid (or empty state), preceded on tvOS by a visible,
+    /// focusable action bar so the menu is reachable with the Siri Remote
+    /// instead of being hidden in the navigation toolbar.
+    @ViewBuilder
+    private var content: some View {
+        #if os(tvOS)
+        VStack(spacing: 0) {
+            tvActionBar
+            cameraArea
+        }
+        #else
+        cameraArea
+        #endif
+    }
+
+    @ViewBuilder
+    private var cameraArea: some View {
+        if store.cameras.isEmpty {
+            emptyState
+        } else {
+            cameraGrid
+        }
+    }
+
+    #if os(tvOS)
+    /// A row of focusable actions shown above the grid on tvOS.
+    private var tvActionBar: some View {
+        HStack(spacing: 16) {
+            Text("RTSPly")
+                .font(.largeTitle.bold())
+            Spacer()
+            primaryMenuItems
+            Menu {
+                secondaryMenuItems
+            } label: {
+                Label("More", systemImage: "ellipsis.circle")
+            }
+        }
+        .padding(.horizontal, 48)
+        .padding(.vertical, 28)
+    }
+    #endif
+
+    // MARK: - Menu items
+
+    /// The main camera actions, shared by the tvOS action bar and the
+    /// toolbar menu on other platforms.
+    @ViewBuilder
+    private var primaryMenuItems: some View {
+        Button("Add Camera…", systemImage: "plus") {
+            panels.isAddingCamera = true
+        }
+        Button("Manage Cameras…", systemImage: "slider.horizontal.3") {
+            panels.isManagingCameras = true
+        }
+    }
+
+    /// Secondary actions (sync, language, logs, impressum) shown in a menu.
+    @ViewBuilder
+    private var secondaryMenuItems: some View {
+        @Bindable var store = store
+        Toggle(isOn: $store.isSyncEnabled) {
+            Label("iCloud Sync", systemImage: "arrow.triangle.2.circlepath.icloud")
+        }
+        Picker(selection: $appLanguageRaw) {
+            ForEach(AppLanguage.allCases) { language in
+                Text(language.label).tag(language.rawValue)
+            }
+        } label: {
+            Label("Language", systemImage: "globe")
+        }
+        #if !os(tvOS)
+        .pickerStyle(.menu)
+        #endif
+        Button("Logs", systemImage: "doc.text.magnifyingglass") {
+            panels.isShowingLogs = true
+        }
+        Button("Impressum", systemImage: "info.circle") {
+            panels.isShowingImpressum = true
+        }
     }
 
     /// Expands the camera requested from the menu bar, if any.
