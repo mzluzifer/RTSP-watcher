@@ -4,6 +4,11 @@
 <dict>
 	<key>UILaunchScreen</key>
 	<dict/>
+	<key>CFBundleIcons</key>
+	<dict>
+		<key>CFBundlePrimaryIcon</key>
+		<string>AppIcon</string>
+	</dict>
 	<key>CFBundleIcons~tv</key>
 	<dict>
 		<key>CFBundlePrimaryIcon</key>
