@@ -44,6 +44,12 @@ struct ContentView: View {
                 }
             #endif
         }
+        #if os(tvOS)
+        // While a camera is full-screen, disable the grid behind it so the
+        // Siri Remote can't focus background elements through the overlay;
+        // focus then falls to the close button inside the overlay.
+        .disabled(expandedCamera != nil)
+        #endif
         .sheet(isPresented: $panels.isAddingCamera) {
             CameraFormView(title: "Add Camera") { camera in
                 store.add(camera)
