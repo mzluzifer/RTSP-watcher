@@ -96,7 +96,9 @@ struct ManageCamerasView: View {
         }
     }
 
-    private func cameraRow(_ camera: Camera) -> some View {
+    /// The camera's icon, name, and masked URL — shared by every platform's
+    /// row layout.
+    private func rowLabel(_ camera: Camera) -> some View {
         HStack(spacing: 12) {
             Image(systemName: "video.fill")
                 .font(.title3)
@@ -113,9 +115,30 @@ struct ManageCamerasView: View {
             if !camera.syncEnabled {
                 Image(systemName: "icloud.slash")
                     .foregroundStyle(.secondary)
-                    .help("Not synced")
             }
-            #if os(macOS)
+        }
+    }
+
+    private func cameraRow(_ camera: Camera) -> some View {
+        #if os(tvOS)
+        // The focus engine can only reach buttons, so the whole row edits the
+        // camera and a trailing button removes it — both focusable.
+        HStack(spacing: 24) {
+            Button {
+                editingCamera = camera
+            } label: {
+                rowLabel(camera)
+            }
+            Button(role: .destructive) {
+                store.remove(camera)
+            } label: {
+                Image(systemName: "trash")
+            }
+        }
+        .padding(.vertical, 8)
+        #elseif os(macOS)
+        HStack(spacing: 12) {
+            rowLabel(camera)
             Button {
                 editingCamera = camera
             } label: {
@@ -131,23 +154,24 @@ struct ManageCamerasView: View {
             }
             .buttonStyle(.borderless)
             .help("Remove camera")
-            #endif
         }
         .padding(.vertical, 4)
-        #if os(iOS)
-        .swipeActions(edge: .trailing) {
-            Button(role: .destructive) {
-                store.remove(camera)
-            } label: {
-                Label("Delete", systemImage: "trash")
+        #else
+        rowLabel(camera)
+            .padding(.vertical, 4)
+            .swipeActions(edge: .trailing) {
+                Button(role: .destructive) {
+                    store.remove(camera)
+                } label: {
+                    Label("Delete", systemImage: "trash")
+                }
+                Button {
+                    editingCamera = camera
+                } label: {
+                    Label("Edit", systemImage: "pencil")
+                }
+                .tint(.orange)
             }
-            Button {
-                editingCamera = camera
-            } label: {
-                Label("Edit", systemImage: "pencil")
-            }
-            .tint(.orange)
-        }
         #endif
     }
 }

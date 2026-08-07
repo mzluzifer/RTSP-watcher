@@ -456,6 +456,7 @@
       }
     },
     "Not synced" : {
+      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
