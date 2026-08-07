@@ -25,4 +25,16 @@ extension View {
         self
         #endif
     }
+
+    /// Button style for a focusable camera tile: the lifting card effect on
+    /// tvOS (so the Siri Remote can focus and select it), plain elsewhere so
+    /// the tile fills its frame without extra chrome.
+    @ViewBuilder
+    func cameraTileButtonStyle() -> some View {
+        #if os(tvOS)
+        buttonStyle(.card)
+        #else
+        buttonStyle(.plain)
+        #endif
+    }
 }

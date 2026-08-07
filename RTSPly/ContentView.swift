@@ -119,24 +119,26 @@ struct ContentView: View {
                       spacing: 16) {
                 ForEach(store.cameras) { camera in
                     if let session = sessions[camera.id] {
-                        CameraTileView(camera: camera, session: session)
-                            .onTapGesture {
-                                withAnimation(.easeInOut(duration: 0.2)) {
-                                    expandedCamera = camera
-                                }
+                        Button {
+                            withAnimation(.easeInOut(duration: 0.2)) {
+                                expandedCamera = camera
                             }
-                            .contextMenu {
-                                Button("Expand", systemImage: "arrow.up.left.and.arrow.down.right") {
-                                    expandedCamera = camera
-                                }
-                                Button("Edit…", systemImage: "pencil") {
-                                    editingCamera = camera
-                                }
-                                Divider()
-                                Button("Remove", systemImage: "trash", role: .destructive) {
-                                    store.remove(camera)
-                                }
+                        } label: {
+                            CameraTileView(camera: camera, session: session)
+                        }
+                        .cameraTileButtonStyle()
+                        .contextMenu {
+                            Button("Expand", systemImage: "arrow.up.left.and.arrow.down.right") {
+                                expandedCamera = camera
                             }
+                            Button("Edit…", systemImage: "pencil") {
+                                editingCamera = camera
+                            }
+                            Divider()
+                            Button("Remove", systemImage: "trash", role: .destructive) {
+                                store.remove(camera)
+                            }
+                        }
                     }
                 }
             }

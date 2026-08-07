@@ -99,6 +99,10 @@ struct ExpandedCameraView: View {
             }
             .padding(24)
         }
+        #if os(tvOS)
+        // The Siri Remote's Menu button is the natural "back" gesture.
+        .onExitCommand(perform: onClose)
+        #endif
         .onAppear {
             let session = RTSPStreamSession(camera: camera)
             session.start()
