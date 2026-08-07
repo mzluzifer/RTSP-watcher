@@ -4,5 +4,17 @@
 <dict>
 	<key>UILaunchScreen</key>
 	<dict/>
+	<key>CFBundleIcons~tv</key>
+	<dict>
+		<key>CFBundlePrimaryIcon</key>
+		<string>AppIcon</string>
+	</dict>
+	<key>TVTopShelfImage</key>
+	<dict>
+		<key>TVTopShelfPrimaryImage</key>
+		<string>Top Shelf Image</string>
+		<key>TVTopShelfPrimaryImageWide</key>
+		<string>Top Shelf Image Wide</string>
+	</dict>
 </dict>
 </plist>
