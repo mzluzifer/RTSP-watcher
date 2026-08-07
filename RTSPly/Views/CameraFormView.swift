@@ -66,7 +66,9 @@ struct CameraFormView: View {
         NavigationStack {
             formContent
                 .navigationTitle(title)
+                #if os(iOS)
                 .navigationBarTitleDisplayMode(.inline)
+                #endif
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
                         Button("Cancel", role: .cancel) { dismiss() }
@@ -121,7 +123,9 @@ struct CameraFormView: View {
                 }
                 .font(.system(.callout, design: .monospaced))
                 .foregroundStyle(.secondary)
+                #if !os(tvOS)
                 .textSelection(.enabled)
+                #endif
             }
         }
         .formStyle(.grouped)

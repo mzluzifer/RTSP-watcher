@@ -54,11 +54,14 @@ struct LogView: View {
         NavigationStack {
             entriesList
                 .navigationTitle("Logs")
+                #if os(iOS)
                 .navigationBarTitleDisplayMode(.inline)
+                #endif
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Done") { dismiss() }
                     }
+                    #if os(iOS)
                     ToolbarItemGroup(placement: .bottomBar) {
                         Button("Clear", systemImage: "trash") {
                             log.clear()
@@ -70,6 +73,14 @@ struct LogView: View {
                         }
                         .disabled(log.entries.isEmpty)
                     }
+                    #else
+                    ToolbarItem(placement: .automatic) {
+                        Button("Clear", systemImage: "trash") {
+                            log.clear()
+                        }
+                        .disabled(log.entries.isEmpty)
+                    }
+                    #endif
                 }
         }
         #endif
@@ -91,7 +102,9 @@ struct LogView: View {
                 .padding()
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
+            #if !os(tvOS)
             .textSelection(.enabled)
+            #endif
         }
     }
 
@@ -112,7 +125,7 @@ struct LogView: View {
         #if os(macOS)
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(text, forType: .string)
-        #else
+        #elseif os(iOS)
         UIPasteboard.general.string = text
         #endif
     }

@@ -16,12 +16,18 @@ nonisolated enum KeychainStore {
     private static let service = "BBLER.RTSPly.camera-password"
 
     private static func baseQuery(for id: UUID, synchronizable: Bool) -> [String: Any] {
-        [
+        var query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
             kSecAttrAccount as String: id.uuidString,
-            kSecAttrSynchronizable as String: synchronizable,
         ]
+        // tvOS does not support iCloud Keychain; always use local-only storage.
+        #if os(tvOS)
+        query[kSecAttrSynchronizable as String] = false
+        #else
+        query[kSecAttrSynchronizable as String] = synchronizable
+        #endif
+        return query
     }
 
     static func setPassword(_ password: String, for id: UUID) {

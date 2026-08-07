@@ -7,7 +7,9 @@ import Foundation
 import CoreGraphics
 import ImageIO
 import UniformTypeIdentifiers
+#if !os(tvOS)
 import WidgetKit
+#endif
 
 /// Constants and file layout of the App Group container shared with the
 /// widget extension. Keep in sync with the copy in the RTSPWidget target.
@@ -102,8 +104,10 @@ nonisolated final class WidgetSnapshotWriter: @unchecked Sendable {
     /// Widget reloads are budgeted by the system, so routine snapshot writes
     /// only trigger a reload every few minutes.
     private func reloadWidgets(force: Bool) {
+        #if !os(tvOS)
         guard force || Date().timeIntervalSince(lastWidgetReload) > 300 else { return }
         lastWidgetReload = Date()
         WidgetCenter.shared.reloadTimelines(ofKind: WidgetSharedData.widgetKind)
+        #endif
     }
 }

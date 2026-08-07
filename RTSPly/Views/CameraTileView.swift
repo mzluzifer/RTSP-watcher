@@ -73,7 +73,9 @@ struct ExpandedCameraView: View {
                         Text(camera.maskedURLString)
                             .font(.caption)
                             .foregroundStyle(.white.opacity(0.5))
+                            #if !os(tvOS)
                             .textSelection(.enabled)
+                            #endif
                     }
                     Spacer()
                     Button(action: onClose) {
@@ -82,8 +84,10 @@ struct ExpandedCameraView: View {
                             .foregroundStyle(.white.opacity(0.7))
                     }
                     .buttonStyle(.plain)
+                    #if !os(tvOS)
                     .keyboardShortcut(.cancelAction)
-                    .help("Close (Esc)")
+                    #endif
+                    .help("Close")
                 }
 
                 if let session {

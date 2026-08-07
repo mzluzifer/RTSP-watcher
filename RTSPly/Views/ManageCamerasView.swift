@@ -57,13 +57,23 @@ struct ManageCamerasView: View {
         NavigationStack {
             cameraList
                 .navigationTitle("Manage Cameras")
+                #if os(iOS)
                 .navigationBarTitleDisplayMode(.inline)
+                #endif
                 .toolbar {
+                    #if os(iOS)
                     ToolbarItem(placement: .topBarLeading) {
                         Button("Add", systemImage: "plus") {
                             isAddingCamera = true
                         }
                     }
+                    #else
+                    ToolbarItem(placement: .primaryAction) {
+                        Button("Add", systemImage: "plus") {
+                            isAddingCamera = true
+                        }
+                    }
+                    #endif
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Done") { dismiss() }
                     }
