@@ -23,9 +23,7 @@ final class RTSPStreamSession {
     private(set) var status: Status = .idle
 
     @ObservationIgnored let displayLayer: AVSampleBufferDisplayLayer
-    // Safe to touch off the main actor: the renderer is documented as
-    // supporting enqueueing from background threads.
-    @ObservationIgnored private nonisolated(unsafe) let renderer: AVSampleBufferVideoRenderer
+    @ObservationIgnored private nonisolated let output: VideoOutput
     @ObservationIgnored private var client: RTSPClient?
     @ObservationIgnored private var retryTask: Task<Void, Never>?
     @ObservationIgnored private var isActive = false
@@ -38,7 +36,7 @@ final class RTSPStreamSession {
         layer.videoGravity = .resizeAspect
         layer.backgroundColor = CGColor(gray: 0, alpha: 1)
         displayLayer = layer
-        renderer = layer.sampleBufferRenderer
+        output = VideoOutput(renderer: layer.sampleBufferRenderer)
     }
 
     func start() {
@@ -65,7 +63,7 @@ final class RTSPStreamSession {
         }
         status = .connecting
         AppLog.shared.info("[\(camera.displayName)] Connecting…")
-        renderer.flush()
+        output.flush()
         let client = RTSPClient(url: url)
         client.delegate = self
         self.client = client
@@ -104,14 +102,11 @@ extension RTSPStreamSession: RTSPClientDelegate {
     }
 
     nonisolated func rtspClient(_ client: RTSPClient, didProduce sampleBuffer: CMSampleBuffer, isKeyframe: Bool) {
-        // The renderer is documented as safe to feed from a background thread.
-        if renderer.requiresFlushToResumeDecoding {
-            renderer.flush()
-        }
-        renderer.enqueue(sampleBuffer)
+        // Snapshot first: enqueueing hands the buffer over to the renderer.
         if isKeyframe {
             captureSnapshotIfDue(sampleBuffer)
         }
+        output.enqueue(sampleBuffer)
     }
 
     /// Every 30 seconds, decodes the current keyframe into a JPEG in the
@@ -122,5 +117,55 @@ extension RTSPStreamSession: RTSPClientDelegate {
         lastSnapshotTime = now
         guard let image = FrameSnapshotter.makeImage(from: sample) else { return }
         WidgetSnapshotWriter.shared.writeSnapshot(image, for: camera.id)
+    }
+}
+
+/// Feeds decoded frames into a display layer's renderer.
+///
+/// On iOS/tvOS/macOS 27 and later, frames go through a receiver obtained from
+/// a render synchronizer, which replaces the renderer's deprecated enqueue
+/// and flush methods. Older macOS versions use the renderer directly.
+/// Frames are enqueued from the RTSP client's network queue and flushed from
+/// the main actor, matching the renderer's documented thread safety.
+private nonisolated final class VideoOutput: @unchecked Sendable {
+    private let renderer: AVSampleBufferVideoRenderer
+    private let synchronizer = AVSampleBufferRenderSynchronizer()
+    // Typed as `Any` because the receiver type doesn't exist before macOS 27.
+    private let receiver: Any?
+
+    init(renderer: AVSampleBufferVideoRenderer) {
+        self.renderer = renderer
+        if #available(iOS 27, tvOS 27, macOS 27, *) {
+            receiver = synchronizer.sampleBufferReceiver(adding: renderer)
+            // Frames are stamped with host time and marked to display
+            // immediately, so run the synchronizer's clock in real time.
+            synchronizer.setRate(1, time: CMClockGetTime(CMClockGetHostTimeClock()))
+        } else {
+            receiver = nil
+        }
+    }
+
+    func flush() {
+        if #available(iOS 27, tvOS 27, macOS 27, *) {
+            (receiver as? AVSampleBufferVideoRenderer.Receiver)?.flush()
+        } else {
+            renderer.flush()
+        }
+    }
+
+    func enqueue(_ sampleBuffer: CMSampleBuffer) {
+        if #available(iOS 27, tvOS 27, macOS 27, *) {
+            guard let receiver = receiver as? AVSampleBufferVideoRenderer.Receiver else { return }
+            let result = receiver.enqueueImmediately(CMReadySampleBuffer(unsafeBuffer: sampleBuffer))
+            if case .cancelledDueToFlushRequiredToResume = result {
+                // Drop this frame; decoding resumes with the next keyframe.
+                receiver.flush()
+            }
+        } else {
+            if renderer.requiresFlushToResumeDecoding {
+                renderer.flush()
+            }
+            renderer.enqueue(sampleBuffer)
+        }
     }
 }
