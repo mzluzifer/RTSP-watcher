@@ -14,7 +14,7 @@ import WidgetKit
 /// Constants and file layout of the App Group container shared with the
 /// widget extension. Keep in sync with the copy in the RTSPWidget target.
 nonisolated enum WidgetSharedData {
-    static let appGroupID = "group.net.bbler.RTSPly"
+    static let appGroupID = "group.BBLER.RTSPly"
     static let widgetKind = "CameraSnapshotWidget"
     static let metadataFileName = "widget-cameras.json"
 

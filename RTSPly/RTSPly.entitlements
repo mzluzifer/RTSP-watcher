@@ -6,7 +6,7 @@
 	<string>$(TeamIdentifierPrefix)$(CFBundleIdentifier)</string>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.net.bbler.RTSPly</string>
+		<string>group.BBLER.RTSPly</string>
 	</array>
 </dict>
 </plist>
