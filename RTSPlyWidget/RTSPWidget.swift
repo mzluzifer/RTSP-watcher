@@ -15,7 +15,7 @@ import AppIntents
 // MARK: - Shared data (keep in sync with WidgetSharedData.swift in the app)
 
 enum WidgetSharedData {
-    static let appGroupID = "group.BBLER.RTSPly"
+    static let appGroupID = "group.net.bbler.RTSPly"
     static let widgetKind = "CameraSnapshotWidget"
     static let metadataFileName = "widget-cameras.json"
 

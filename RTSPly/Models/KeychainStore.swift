@@ -13,7 +13,7 @@ import Security
 /// devices via iCloud Keychain (when enabled) — matching the camera list,
 /// which syncs through the iCloud key-value store.
 nonisolated enum KeychainStore {
-    private static let service = "BBLER.RTSPly.camera-password"
+    private static let service = "net.bbler.RTSPly.camera-password"
 
     private static func baseQuery(for id: UUID, synchronizable: Bool) -> [String: Any] {
         var query: [String: Any] = [

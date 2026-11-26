@@ -85,10 +85,15 @@ struct ImpressumView: View {
                 section("Datenschutz", """
                 RTSPly erhebt, speichert oder überträgt keine \
                 personenbezogenen Daten an den Entwickler oder an Dritte. \
-                Kamera-Zugangsdaten werden ausschließlich lokal auf Ihrem \
-                Gerät gespeichert und nur für die direkte Verbindung zu Ihren \
-                Kameras verwendet. Videostreams werden direkt zwischen diesem \
-                Gerät und Ihren Kameras übertragen.
+                Kamera-Einstellungen werden auf Ihrem Gerät gespeichert und – \
+                sofern die iCloud-Synchronisierung aktiviert ist – über Ihren \
+                eigenen iCloud-Account mit Ihren anderen Geräten abgeglichen. \
+                Kamera-Passwörter liegen im Schlüsselbund und werden, wenn \
+                der iCloud-Schlüsselbund aktiviert ist, ebenfalls über diesen \
+                synchronisiert. Der Entwickler hat keinen Zugriff auf diese \
+                Daten. Zugangsdaten werden nur für die direkte Verbindung zu \
+                Ihren Kameras verwendet. Videostreams werden direkt zwischen \
+                diesem Gerät und Ihren Kameras übertragen.
                 """)
 
                 Text("App-Version: \(appVersion)")
